@@ -11,7 +11,7 @@ LungAI classifies a chest X-ray into one of six conditions: **COVID-19, emphysem
 - Six architectures compared under the same preprocessing and hyperparameters: ResNet-50, ResNet-101, EfficientNet-B0, EfficientNet-B2, ConvNeXt-Tiny and ConvNeXt-Small.
 - Two-phase transfer learning for ResNet-101: frozen ImageNet backbone first, then full fine-tuning with separate learning rates.
 - Flask REST API and web interface: upload a chest X-ray, get the predicted class, a confidence score and a short description.
-- Low-confidence predictions are returned as **"Unknown"** instead of a forced label.
+- Predictions with a confidence below 0.60 are returned as **"Unknown"** instead of a forced label.
 
 ## Results (held-out test set)
 
@@ -87,7 +87,7 @@ Not included: the dataset and the trained model weights (`.pth` files).
 
 ## Getting started
 
-You need Python 3 and PHP installed (PHP for the web interface).
+You need Python 3 and PHP with the curl extension enabled (PHP serves the web interface and forwards each upload to the Flask API).
 
 **1. Clone the repository and install the API dependencies**
 
@@ -101,13 +101,15 @@ pip install -r requirements.txt
 
 **2. Add the model weights**
 
-The trained weights (about 166 MB) are **not included** in this repository because of their size. Train the deployed model with the transfer learning ResNet-101 notebook in `Jupyter Notebooks/`, then place the saved `.pth` file in `Flask_API/` under the file name that `app.py` loads. To ask about the trained weights, contact me (see below).
+The trained weights (about 166 MB) are **not included** in this repository because of their size. Train the deployed model with the transfer learning ResNet-101 notebook in `Jupyter Notebooks/`, then save the checkpoint as `Flask_API/Chest_Disease_Classification_Model.pth`, the file name that `app.py` loads. To ask about the trained weights, contact me (see below).
 
 **3. Start the API**
 
 ```bash
 python app.py
 ```
+
+The API runs at http://127.0.0.1:5000 and exposes `POST /predict/classification` (form field `image`), which returns the predicted class, a short description and the confidence.
 
 **4. Start the web interface** (in a second terminal, while the API keeps running)
 
