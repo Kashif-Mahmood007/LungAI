@@ -1,0 +1,18 @@
+# Data and trained weights (not stored in this repository)
+Dataset/
+Trained Models/
+*.pth
+*.pt
+
+# Python environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets and local files
+.env
+uploads/
+.DS_Store
+Thumbs.db

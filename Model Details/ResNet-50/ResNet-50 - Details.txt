@@ -1,0 +1,6 @@
+ResNet-50
+
+-> Accuracy: 87.36%
+-> Macro Precision: 88.15%
+-> Macro Recall: 87.33%
+-> Macro F1-score: 86.88%

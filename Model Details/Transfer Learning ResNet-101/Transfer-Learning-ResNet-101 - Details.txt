@@ -1,0 +1,6 @@
+Transfer Learning along with ResNet-101
+
+-> Accuracy: 94.40%
+-> Macro Precision: 94.51%
+-> Macro Recall: 94.34%
+-> Macro F1-score: 94.38%

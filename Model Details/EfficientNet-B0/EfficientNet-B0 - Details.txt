@@ -1,0 +1,6 @@
+EfficientNet-B0
+
+-> Accuracy: 82.82%
+-> Macro Precision: 84.42%
+-> Macro Recall: 82.87%
+-> Macro F1-score: 81.89%

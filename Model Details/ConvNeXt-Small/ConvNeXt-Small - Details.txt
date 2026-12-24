@@ -1,0 +1,6 @@
+ConvNeXt-Small
+
+-> Accuracy: 89.97%
+-> Macro Precision: 90.36%
+-> Macro Recall: 89.81%
+-> Macro F1-score: 89.82%

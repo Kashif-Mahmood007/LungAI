@@ -1,0 +1,6 @@
+EfficientNet-B2
+
+-> Accuracy: 87.75%
+-> Macro Precision: 87.97%
+-> Macro Recall: 87.58%
+-> Macro F1-score: 87.53%
